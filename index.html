@@ -311,6 +311,89 @@
     .gift-card h3 { font-size: 2.2rem; }
     .gift-card p { color: var(--muted); font-size: 1.05rem; margin-bottom: 14px; }
 
+    /* Events & calculator */
+    section[id] { scroll-margin-top: 90px; }
+    .events { padding: 80px 0; background: var(--paper); }
+    .event-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .event-card {
+      border-radius: var(--radius);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .event-card--blue { background: var(--blue); }
+    .event-card--yellow { background: var(--yellow); }
+    .event-card h3 { font-size: 2rem; }
+    .event-card p { color: var(--muted); font-size: 1.05rem; }
+    .event-card ul { list-style: none; display: grid; gap: 8px; margin-top: 6px; font-weight: 700; }
+    .event-card li::before { content: "\2192  "; }
+
+    .calc { padding: 80px 0 90px; background: var(--cream); }
+    .calc-intro { color: var(--muted); font-size: 1.1rem; }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .calc-form {
+      background: var(--paper);
+      border-radius: var(--radius);
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-content: start;
+      gap: 18px;
+      box-shadow: 0 10px 30px rgba(26, 26, 26, 0.07);
+    }
+    .calc-hint { grid-column: 1 / -1; font-size: 0.9rem; color: var(--muted); }
+    .calc-result {
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: var(--radius);
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .calc-result .label { color: var(--yellow); }
+    .calc-total {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(3rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1;
+    }
+    .calc-lines {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      border-top: 1px solid rgba(251, 246, 236, 0.25);
+      padding-top: 14px;
+    }
+    .calc-lines li { display: flex; justify-content: space-between; gap: 16px; }
+    .calc-note { font-size: 0.95rem; opacity: 0.85; }
+    .calc-result .btn { align-self: flex-start; margin-top: 6px; }
+    .calc-fine { font-size: 0.8rem; opacity: 0.75; margin-top: auto; }
+    .scoop {
+      margin-top: 24px;
+      background: var(--pink);
+      border-radius: var(--radius);
+      padding: 36px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .scoop h3 { font-size: 2rem; margin: 6px 0 8px; }
+    .scoop p { color: var(--muted); font-size: 1.05rem; max-width: 620px; }
+    [hidden] { display: none !important; }
+
     /* Order / contact */
     .order { padding: 90px 0; background: var(--cream); }
     .order-grid {
@@ -433,6 +516,8 @@
       .hero-grid,
       .order-grid,
       .footer-grid,
+      .event-grid,
+      .calc-grid,
       .story { grid-template-columns: 1fr; }
       .hero-visual { order: -1; }
       .nav { gap: 16px; }
@@ -440,6 +525,10 @@
 
     @media (max-width: 680px) {
       .gift-grid { grid-template-columns: 1fr; }
+      .event-card,
+      .calc-form,
+      .calc-result { padding: 26px; }
+      .calc-form { grid-template-columns: 1fr; }
       .nav li:not(:last-child) { display: none; }
       .card-grid,
       .features,
@@ -471,7 +560,7 @@
           <li><a href="#cookies">Today's Cookies</a></li>
           <li><a href="#gifts">Gift Boxes</a></li>
           <li><a href="#story">About Mr Chip</a></li>
-          <li><a href="#order">FAQs</a></li>
+          <li><a href="#events">Events</a></li>
           <li><a href="#order" class="btn btn--ghost">Order</a></li>
         </ul>
       </nav>
@@ -599,6 +688,102 @@
       </div>
     </section>
 
+    <!-- Events & private parties -->
+    <section class="events" id="events">
+      <div class="container">
+        <div class="section-bar">
+          <h2>Events &amp; private parties</h2>
+          <a class="arrow-link" href="#calculator">Get your price</a>
+        </div>
+        <div class="event-grid">
+          <article class="event-card event-card--blue">
+            <span class="label">Corporate events</span>
+            <h3>For the office and the team</h3>
+            <p>Meetings, team appreciation, grand openings, and client thank-yous.</p>
+            <ul>
+              <li>Minimum 24 servings</li>
+              <li>Volume discounts from 24 servings</li>
+              <li>Pickup or delivery in Houston</li>
+            </ul>
+          </article>
+          <article class="event-card event-card--yellow">
+            <span class="label">Private parties</span>
+            <h3>For the celebrations that matter</h3>
+            <p>Birthdays, baby showers, graduations, and get-togethers with friends and family.</p>
+            <ul>
+              <li>Minimum 36 servings</li>
+              <li>Pickup or delivery in Houston</li>
+              <li>Caramel or chocolate syrup</li>
+            </ul>
+          </article>
+        </div>
+        <div class="scoop">
+          <div>
+            <span class="label">New for events</span>
+            <h3>The Scoopable Cookie</h3>
+            <p>A warm cookie topped with ice cream and your choice of caramel or chocolate syrup. Made to scoop and share.</p>
+          </div>
+          <a class="btn" href="#calculator">Price it</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Price calculator -->
+    <section class="calc" id="calculator">
+      <div class="container">
+        <div class="section-bar">
+          <h2>Price calculator</h2>
+          <p class="calc-intro">See your estimated total before you order.</p>
+        </div>
+        <div class="calc-grid">
+          <div class="calc-form">
+            <input id="calc-product" type="hidden" value="scoop">
+            <div class="field full" id="calc-syrup-wrap">
+              <label for="calc-syrup">Syrup</label>
+              <select id="calc-syrup">
+                <option value="Caramel">Caramel syrup</option>
+                <option value="Chocolate">Chocolate syrup</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="calc-type">Event type</label>
+              <select id="calc-type">
+                <option value="party">Private party (min. 36 servings)</option>
+                <option value="corporate">Corporate event (min. 24 servings)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="calc-qty">Number of servings</label>
+              <input id="calc-qty" type="number" min="12" step="1" value="24">
+            </div>
+            <div class="field">
+              <label for="calc-delivery">Pickup or delivery</label>
+              <select id="calc-delivery">
+                <option value="pickup">Pickup (free)</option>
+                <option value="delivery">Delivery in Houston (transport and setup)</option>
+              </select>
+            </div>
+            <p class="calc-hint" id="calc-hint">Tip: plan about 2 cookies per guest.</p>
+          </div>
+
+          <div class="calc-result" aria-live="polite">
+            <p class="label">Estimated total</p>
+            <p class="calc-total" id="calc-total">$0.00</p>
+            <ul class="calc-lines">
+              <li><span id="calc-line-label">Cookies</span><span id="calc-subtotal">$0.00</span></li>
+              <li><span id="calc-discount-label">Volume discount</span><span id="calc-discount">$0.00</span></li>
+              <li><span>Transport</span><span id="calc-transport-fee">$0.00</span></li>
+              <li><span>Setup</span><span id="calc-setup-fee">$0.00</span></li>
+              <li><span>Card processing</span><span id="calc-card-fee">$0.00</span></li>
+            </ul>
+            <p class="calc-note" id="calc-note">Average per cookie: $0.00</p>
+            <button class="btn btn--rose" type="button" id="calc-request">Request this quote</button>
+            <p class="calc-fine">Estimate only. We confirm your final quote by email within one business day.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Order / Contact -->
     <section class="order" id="order">
       <div class="container order-grid">
@@ -637,6 +822,7 @@
               <option>Cookies</option>
               <option>Gift box of 4 or 6 cookies</option>
               <option>Event or corporate order</option>
+              <option>Scoopable Cookie with ice cream</option>
               <option>Something else</option>
             </select>
           </div>
@@ -690,6 +876,7 @@
           <ul>
             <li><a href="#cookies">Today's Cookies</a></li>
             <li><a href="#gifts">Gift boxes</a></li>
+            <li><a href="#events">Events &amp; parties</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -739,6 +926,117 @@
         }
       });
     });
+
+    // Price calculator
+    (function () {
+      // PRICES: edit these numbers to change the calculator (USD).
+      var PRICES = {
+        // Price per scoopable serving (cookie + ice cream)
+        price: { scoop: 10 },
+        // Costs used to build delivery and setup fees (pickup has no transport or setup)
+        gas: { price: 2.89, mpg: 25, miles: 70 },          // $/gallon, miles per gallon, round-trip miles
+        labor: { people: 2, hours: 3, rate: 15 },          // staff, hours per event (minimum), $/hour (placeholder)
+        ice: { bags: 4, price: 2 },                        // bags per event, $/bag
+        cardFee: { percent: 0.026, fixed: 0.15 },          // Square in-person card rate
+        minimum: { party: 36, corporate: 24 },
+        // Volume discounts, checked from the largest tier down
+        tiers: [
+          { min: 100, off: 0.20 },
+          { min: 50, off: 0.15 },
+          { min: 24, off: 0.10 }
+        ]
+      };
+
+      var money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+      var productSel = document.getElementById('calc-product');
+      var syrupSel = document.getElementById('calc-syrup');
+      var syrupWrap = document.getElementById('calc-syrup-wrap');
+      var typeSel = document.getElementById('calc-type');
+      var qtyInput = document.getElementById('calc-qty');
+      var deliverySel = document.getElementById('calc-delivery');
+      var hint = document.getElementById('calc-hint');
+      var current = { qty: 0, total: '', type: '', delivery: '', product: '', extra: '' };
+
+      function update() {
+        var isScoop = productSel.value === 'scoop';
+        syrupWrap.hidden = !isScoop;
+        var min = PRICES.minimum[typeSel.value];
+        qtyInput.min = min;
+        var entered = Math.floor(Number(qtyInput.value));
+        var qty = entered >= min ? entered : min;
+        var unitName = isScoop ? 'serving' : 'cookie';
+        hint.textContent = entered >= min
+          ? (isScoop ? 'Tip: plan one serving per guest.' : 'Tip: plan about 2 cookies per guest.')
+          : 'The minimum for this event type is ' + min + ' ' + unitName + 's.';
+
+        var tier = null;
+        for (var i = 0; i < PRICES.tiers.length; i++) {
+          if (qty >= PRICES.tiers[i].min) { tier = PRICES.tiers[i]; break; }
+        }
+        var subtotal = qty * PRICES.price[productSel.value];
+        var discount = tier ? subtotal * tier.off : 0;
+        var isDelivery = deliverySel.value === 'delivery';
+        var transport = isDelivery ? (PRICES.gas.miles / PRICES.gas.mpg) * PRICES.gas.price : 0;
+        var setup = isDelivery
+          ? PRICES.labor.people * PRICES.labor.hours * PRICES.labor.rate + PRICES.ice.bags * PRICES.ice.price
+          : 0;
+        var beforeCard = subtotal - discount + transport + setup;
+        var cardFee = beforeCard * PRICES.cardFee.percent + PRICES.cardFee.fixed;
+        var total = beforeCard + cardFee;
+
+        document.getElementById('calc-subtotal').textContent = money.format(subtotal);
+        document.getElementById('calc-discount-label').textContent = tier
+          ? 'Volume discount (' + Math.round(tier.off * 100) + '%)'
+          : 'Volume discount';
+        document.getElementById('calc-discount').textContent = discount
+          ? '-' + money.format(discount)
+          : money.format(0);
+        document.getElementById('calc-transport-fee').textContent = money.format(transport);
+        document.getElementById('calc-setup-fee').textContent = money.format(setup);
+        document.getElementById('calc-card-fee').textContent = money.format(cardFee);
+        document.getElementById('calc-total').textContent = money.format(total);
+        document.getElementById('calc-line-label').textContent = isScoop ? 'Scoopable cookies' : 'Cookies';
+        document.getElementById('calc-note').textContent = 'Average per ' + unitName + ': ' + money.format(total / qty);
+
+        current = {
+          qty: qty,
+          total: money.format(total),
+          type: typeSel.options[typeSel.selectedIndex].text,
+          delivery: deliverySel.value === 'delivery' ? 'Delivery in Houston' : 'Pickup',
+          product: 'Scoopable Cookie with ice cream',
+          extra: isScoop ? 'Syrup: ' + syrupSel.value : ''
+        };
+      }
+
+      typeSel.addEventListener('change', function () {
+        qtyInput.value = Math.max(Number(qtyInput.value) || 0, PRICES.minimum[typeSel.value]);
+        update();
+      });
+      qtyInput.addEventListener('input', update);
+      qtyInput.addEventListener('change', function () {
+        qtyInput.value = current.qty;
+        update();
+      });
+      deliverySel.addEventListener('change', update);
+      productSel.addEventListener('change', update);
+      syrupSel.addEventListener('change', update);
+
+      document.getElementById('calc-request').addEventListener('click', function () {
+        var summary = 'Estimate from the price calculator\n' +
+          'Event type: ' + current.type + '\n' +
+          'Product: ' + current.product + '\n' +
+          'Quantity: ' + current.qty + '\n' +
+          (current.extra ? current.extra + '\n' : '') +
+          'Pickup or delivery: ' + current.delivery + '\n' +
+          'Estimated total: ' + current.total + '\n';
+        document.getElementById('type').value = 'Event or corporate order';
+        document.getElementById('message').value = summary;
+        document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('name').focus({ preventScroll: true });
+      });
+
+      update();
+    })();
   </script>
 </body>
 </html>
