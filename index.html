@@ -394,6 +394,22 @@
     .scoop p { color: var(--muted); font-size: 1.05rem; max-width: 620px; }
     [hidden] { display: none !important; }
 
+    /* Next market */
+    .market { padding: 80px 0; background: var(--cream); }
+    .market-card {
+      background: var(--yellow);
+      border-radius: var(--radius);
+      padding: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .market-flyer { width: min(260px, 100%); height: auto; border-radius: 12px; box-shadow: 0 10px 30px rgba(26, 26, 26, 0.15); }
+    .market-card h3 { font-size: 2.2rem; margin: 6px 0 10px; }
+    .market-card p { color: var(--muted); font-size: 1.05rem; }
+
     /* Order / contact */
     .order { padding: 90px 0; background: var(--cream); }
     .order-grid {
@@ -688,11 +704,30 @@
       </div>
     </section>
 
+    <!-- Next market -->
+    <section class="market" id="market">
+      <div class="container">
+        <div class="section-bar">
+          <h2>Find us at the market</h2>
+        </div>
+        <div class="market-card">
+          <img class="market-flyer" src="assets/market-flyer.jpg" alt="Latin Christmas flyer: The Dryer, Katy, Friday December 18, 5 PM to 9 PM" width="600" height="1067">
+          <div>
+            <span class="label">Next market</span>
+            <h3>Friday, December 18 · 5 PM – 9 PM</h3>
+            <p>Latin Christmas at The Dryer, 5339 E Third St, Katy, TX 77493.</p>
+            <p>Come try the Scoopable Cookie with ice cream and your choice of caramel or chocolate syrup.</p>
+          </div>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=5339+E+3rd+St+Katy+TX+77493" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
+    </section>
+
     <!-- Events & private parties -->
     <section class="events" id="events">
       <div class="container">
         <div class="section-bar">
-          <h2>Events &amp; private parties</h2>
+          <h2>Corporate &amp; private events</h2>
           <a class="arrow-link" href="#calculator">Get your price</a>
         </div>
         <div class="event-grid">
@@ -701,25 +736,24 @@
             <h3>For the office and the team</h3>
             <p>Meetings, team appreciation, grand openings, and client thank-yous.</p>
             <ul>
-              <li>Minimum 24 servings</li>
-              <li>Volume discounts from 24 servings</li>
-              <li>Pickup or delivery in Houston</li>
+              <li>Minimum 50 servings</li>
+              <li>Volume discounts from 50 servings</li>
+              <li>Delivery and setup in Houston</li>
             </ul>
           </article>
           <article class="event-card event-card--yellow">
             <span class="label">Private parties</span>
-            <h3>For the celebrations that matter</h3>
-            <p>Birthdays, baby showers, graduations, and get-togethers with friends and family.</p>
+            <h3>Birthdays and baby showers</h3>
+            <p>Birthday parties and baby showers for the people you love.</p>
             <ul>
               <li>Minimum 36 servings</li>
-              <li>Pickup or delivery in Houston</li>
+              <li>Delivery and setup in Houston</li>
               <li>Caramel or chocolate syrup</li>
             </ul>
           </article>
         </div>
         <div class="scoop">
           <div>
-            <span class="label">New for events</span>
             <h3>The Scoopable Cookie</h3>
             <p>A warm cookie topped with ice cream and your choice of caramel or chocolate syrup. Made to scoop and share.</p>
           </div>
@@ -738,31 +772,18 @@
         <div class="calc-grid">
           <div class="calc-form">
             <input id="calc-product" type="hidden" value="scoop">
-            <div class="field full" id="calc-syrup-wrap">
-              <label for="calc-syrup">Syrup</label>
-              <select id="calc-syrup">
-                <option value="Caramel">Caramel syrup</option>
-                <option value="Chocolate">Chocolate syrup</option>
-              </select>
-            </div>
             <div class="field">
               <label for="calc-type">Event type</label>
               <select id="calc-type">
-                <option value="party">Private party (min. 36 servings)</option>
-                <option value="corporate">Corporate event (min. 24 servings)</option>
+                <option value="party">Birthday or baby shower (min. 36 servings)</option>
+                <option value="corporate">Corporate event (min. 50 servings)</option>
               </select>
             </div>
             <div class="field">
               <label for="calc-qty">Number of servings</label>
               <input id="calc-qty" type="number" min="12" step="1" value="24">
             </div>
-            <div class="field">
-              <label for="calc-delivery">Pickup or delivery</label>
-              <select id="calc-delivery">
-                <option value="pickup">Pickup (free)</option>
-                <option value="delivery">Delivery in Houston (transport and setup)</option>
-              </select>
-            </div>
+            <input id="calc-delivery" type="hidden" value="delivery">
             <p class="calc-hint" id="calc-hint">Tip: plan about 2 cookies per guest.</p>
           </div>
 
@@ -797,8 +818,8 @@
           </ul>
         </div>
 
-        <!-- Formspree: replace YOUR_FORM_ID with your Formspree form ID -->
-        <form class="order-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <!-- Formspree: order form -->
+        <form class="order-form" action="https://formspree.io/f/xdezzvbw" method="POST">
           <div class="field">
             <label for="name">Name</label>
             <input id="name" name="name" type="text" autocomplete="name" required>
@@ -822,7 +843,6 @@
               <option>Cookies</option>
               <option>Gift box of 4 or 6 cookies</option>
               <option>Event or corporate order</option>
-              <option>Scoopable Cookie with ice cream</option>
               <option>Something else</option>
             </select>
           </div>
@@ -933,24 +953,21 @@
       var PRICES = {
         // Price per scoopable serving (cookie + ice cream)
         price: { scoop: 10 },
-        // Costs used to build delivery and setup fees (pickup has no transport or setup)
+        // Costs used to build transport and setup fees (corporate and party events are always delivered)
         gas: { price: 2.89, mpg: 25, miles: 70 },          // $/gallon, miles per gallon, round-trip miles
         labor: { people: 2, hours: 3, rate: 15 },          // staff, hours per event (minimum), $/hour (placeholder)
         ice: { bags: 4, price: 2 },                        // bags per event, $/bag
         cardFee: { percent: 0.026, fixed: 0.15 },          // Square in-person card rate
-        minimum: { party: 36, corporate: 24 },
+        minimum: { party: 36, corporate: 50 },
         // Volume discounts, checked from the largest tier down
         tiers: [
-          { min: 100, off: 0.20 },
-          { min: 50, off: 0.15 },
-          { min: 24, off: 0.10 }
+          { min: 100, off: 0.15 },
+          { min: 50, off: 0.10 }
         ]
       };
 
       var money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
       var productSel = document.getElementById('calc-product');
-      var syrupSel = document.getElementById('calc-syrup');
-      var syrupWrap = document.getElementById('calc-syrup-wrap');
       var typeSel = document.getElementById('calc-type');
       var qtyInput = document.getElementById('calc-qty');
       var deliverySel = document.getElementById('calc-delivery');
@@ -959,7 +976,6 @@
 
       function update() {
         var isScoop = productSel.value === 'scoop';
-        syrupWrap.hidden = !isScoop;
         var min = PRICES.minimum[typeSel.value];
         qtyInput.min = min;
         var entered = Math.floor(Number(qtyInput.value));
@@ -1002,9 +1018,9 @@
           qty: qty,
           total: money.format(total),
           type: typeSel.options[typeSel.selectedIndex].text,
-          delivery: deliverySel.value === 'delivery' ? 'Delivery in Houston' : 'Pickup',
+          delivery: 'Delivery and setup in Houston',
           product: 'Scoopable Cookie with ice cream',
-          extra: isScoop ? 'Syrup: ' + syrupSel.value : ''
+          extra: ''
         };
       }
 
@@ -1019,7 +1035,6 @@
       });
       deliverySel.addEventListener('change', update);
       productSel.addEventListener('change', update);
-      syrupSel.addEventListener('change', update);
 
       document.getElementById('calc-request').addEventListener('click', function () {
         var summary = 'Estimate from the price calculator\n' +
@@ -1027,7 +1042,7 @@
           'Product: ' + current.product + '\n' +
           'Quantity: ' + current.qty + '\n' +
           (current.extra ? current.extra + '\n' : '') +
-          'Pickup or delivery: ' + current.delivery + '\n' +
+          'Delivery: ' + current.delivery + '\n' +
           'Estimated total: ' + current.total + '\n';
         document.getElementById('type').value = 'Event or corporate order';
         document.getElementById('message').value = summary;
