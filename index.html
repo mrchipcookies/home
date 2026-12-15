@@ -410,6 +410,51 @@
     .market-card h3 { font-size: 2.2rem; margin: 6px 0 10px; }
     .market-card p { color: var(--muted); font-size: 1.05rem; }
 
+    /* Market pop-up */
+    .popup {
+      position: fixed;
+      border: none;
+      border-radius: 18px;
+      padding: 0;
+      width: min(640px, 92vw);
+      max-height: 92vh;
+      overflow: auto;
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 24px 60px rgba(26, 26, 26, 0.35);
+    }
+    .popup::backdrop { background: rgba(26, 26, 26, 0.6); }
+    .popup-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+    }
+    .popup-inner img { width: 100%; height: 100%; object-fit: cover; }
+    .popup-body {
+      padding: 36px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: center;
+    }
+    .popup-body h2 { font-size: 2rem; }
+    .popup-body p { color: var(--muted); }
+    .popup-body .btn { align-self: flex-start; margin-top: 6px; }
+    .popup-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      z-index: 2;
+      width: 38px;
+      height: 38px;
+      border: none;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
     /* Order / contact */
     .order { padding: 90px 0; background: var(--cream); }
     .order-grid {
@@ -541,6 +586,8 @@
 
     @media (max-width: 680px) {
       .gift-grid { grid-template-columns: 1fr; }
+      .popup-inner { grid-template-columns: 1fr; }
+      .popup-body { padding: 26px; }
       .event-card,
       .calc-form,
       .calc-result { padding: 26px; }
@@ -565,6 +612,21 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <dialog class="popup" id="market-popup" aria-labelledby="popup-title">
+    <button class="popup-close" type="button" aria-label="Close" data-close>&times;</button>
+    <div class="popup-inner">
+      <img src="assets/market-flyer.jpg" alt="Latin Christmas at The Dryer, Katy, Friday December 18, 5 PM to 9 PM" width="600" height="1067">
+      <div class="popup-body">
+        <span class="label">Next market</span>
+        <h2 id="popup-title">Come see us Friday, December 18</h2>
+        <p><strong>5 PM – 9 PM</strong> at The Dryer, 5339 E Third St, Katy, TX 77493.</p>
+        <p>Latin Christmas. Try the Scoopable Cookie with ice cream and your choice of caramel or chocolate syrup.</p>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=5339+E+3rd+St+Katy+TX+77493" target="_blank" rel="noopener">Get directions</a>
+        <a class="arrow-link" href="#market" data-close>See details</a>
+      </div>
+    </div>
+  </dialog>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -909,7 +971,7 @@
           <h4>Help</h4>
           <ul>
             <li><a href="#order">Contact</a></li>
-            <li><a href="mailto:mrchipcookiestx@gmail.com">mrchipcookiestx@gmail.com</a></li>
+            <li><a href="mailto:mrcookietx@gmail.com">mrcookietx@gmail.com</a></li>
           </ul>
         </div>
       </div>
@@ -1051,6 +1113,31 @@
       });
 
       update();
+    })();
+
+    // Market pop-up: shows once per browser session
+    (function () {
+      var dlg = document.getElementById('market-popup');
+      if (!dlg || !dlg.showModal) return;
+
+      function seen() {
+        try { return sessionStorage.getItem('mrchip-market-popup') === '1'; } catch (e) { return false; }
+      }
+      function markSeen() {
+        try { sessionStorage.setItem('mrchip-market-popup', '1'); } catch (e) {}
+      }
+
+      dlg.querySelectorAll('[data-close]').forEach(function (btn) {
+        btn.addEventListener('click', function () { dlg.close(); });
+      });
+      dlg.addEventListener('click', function (e) {
+        if (e.target === dlg) dlg.close();
+      });
+      dlg.addEventListener('close', markSeen);
+
+      if (!seen()) {
+        setTimeout(function () { dlg.showModal(); }, 600);
+      }
     })();
   </script>
 </body>
